@@ -1,0 +1,777 @@
+<<!<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Noir Café</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0806;
+      --dark: #120e0a;
+      --card: #1a1410;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f5efe6;
+      --muted: #7a6a58;
+      --text: #d4c4b0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      background: linear-gradient(to bottom, rgba(10,8,6,0.95), transparent);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      font-style: italic;
+      color: var(--cream);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 60%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 60%),
+        linear-gradient(180deg, #0a0806 0%, #1a1008 50%, #0a0806 100%);
+    }
+
+    /* Steam animation */
+    .steam {
+      position: absolute;
+      bottom: 48%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    .steam-line {
+      width: 2px;
+      height: 60px;
+      background: linear-gradient(to top, rgba(201,168,76,0.4), transparent);
+      border-radius: 2px;
+      animation: steam 2.5s ease-in-out infinite;
+    }
+
+    .steam-line:nth-child(2) { animation-delay: 0.5s; height: 80px; }
+    .steam-line:nth-child(3) { animation-delay: 1s; height: 50px; }
+
+    @keyframes steam {
+      0% { opacity: 0; transform: translateY(0) scaleX(1); }
+      50% { opacity: 1; transform: translateY(-20px) scaleX(1.3); }
+      100% { opacity: 0; transform: translateY(-40px) scaleX(0.8); }
+    }
+
+    .hero-cup {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+      display: block;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-subtitle {
+      font-size: 0.7rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1.2s ease 0.2s both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 1;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+      animation: fadeUp 1.2s ease 0.3s both;
+    }
+
+    .hero-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin: 1.5rem 0 2.5rem;
+      font-style: italic;
+      animation: fadeUp 1.2s ease 0.5s both;
+    }
+
+    .hero-divider {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto 2rem;
+      animation: fadeUp 1.2s ease 0.4s both;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 1.2s ease 0.6s both;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.4s;
+      z-index: -1;
+    }
+
+    .btn:hover {
+      color: var(--black);
+    }
+
+    .btn:hover::before {
+      transform: translateX(0);
+    }
+
+    /* SECTION COMMON */
+    section {
+      padding: 6rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .section-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      padding: 6rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-box {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--card);
+      border: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.05), transparent 70%);
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 150px;
+      height: 150px;
+      border: 1px solid rgba(201,168,76,0.3);
+      z-index: -1;
+    }
+
+    .about-text p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* MENU */
+    .menu-section {
+      padding: 6rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 2rem;
+      position: relative;
+      transition: all 0.4s;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--gold);
+      transition: height 0.4s;
+    }
+
+    .menu-card:hover::before { height: 100%; }
+    .menu-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+
+    .menu-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+
+    /* HOURS */
+    .hours-section {
+      background: var(--card);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      padding: 5rem 4rem;
+      text-align: center;
+    }
+
+    .hours-grid {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hours-item { text-align: center; }
+
+    .hours-day {
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .hours-time {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+    }
+
+    /* RESERVATION */
+    .reservation {
+      padding: 6rem 4rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 0.9rem 1.2rem;
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group select option { background: var(--dark); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 1.1rem;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-full::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateY(100%);
+      transition: transform 0.4s;
+      z-index: 0;
+    }
+
+    .btn-full span { position: relative; z-index: 1; }
+
+    .btn-full:hover { color: var(--black); }
+    .btn-full:hover::before { transform: translateY(0); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 3rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      letter-spacing: 3px;
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-social a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .footer-social a:hover { color: var(--gold); }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      nav ul a { font-size: 0.65rem; }
+      .about { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.5rem; }
+      .about-box { aspect-ratio: 2/1; font-size: 5rem; }
+      section, .menu-section, .reservation { padding: 4rem 1.5rem; }
+      .hours-section { padding: 4rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Noir <span>Café</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#oraret">Hours</a></li>
+      <li><a href="#rezervo">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="steam">
+      <div class="steam-line"></div>
+      <div class="steam-line"></div>
+      <div class="steam-line"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-subtitle">Tirana, Albania — Est. 2024</p>
+      <h1 class="hero-title">Noir<br/><em>Café</em></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">Where every cup tells a story</p>
+      <a href="#menu" class="btn">View Menu</a>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about" id="about">
+    <div class="about-visual reveal">
+      <div class="about-box">☕</div>
+      <div class="about-accent"></div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">About</p>
+      <h2 class="section-title">Our passion<br/>for coffee</h2>
+      <div class="section-divider"></div>
+      <p>Noir Café was born from a love for real coffee — carefully prepared, elegantly served and enjoyed in peace.</p>
+      <p>Every coffee bean is carefully selected from chosen plantations and roasted with patience to unlock the finest flavours.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">12+</span>
+          <span class="stat-label">Varieties</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Awards Won</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="menu-section" id="menu">
+    <div class="reveal">
+      <p class="section-label">Our Specialties</p>
+      <h2 class="section-title">Menu</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <span class="menu-icon">☕</span>
+        <div class="menu-name">Espresso Noir</div>
+        <div class="menu-desc">A bold coffee with deep flavour and rich aroma. Pure extraction.</div>
+        <div class="menu-price">150 lekë</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-icon">🥛</span>
+        <div class="menu-name">Cappuccino Velvet</div>
+        <div class="menu-desc">Balanced espresso with steamed milk and silky smooth foam.</div>
+        <div class="menu-price">250 lekë</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-icon">🧊</span>
+        <div class="menu-name">Cold Brew Gold</div>
+        <div class="menu-desc">Coffee brewed 18 hours in cold water. Fresh, smooth, low acidity.</div>
+        <div class="menu-price">300 lekë</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-icon">🍫</span>
+        <div class="menu-name">Mocha Noire</div>
+        <div class="menu-desc">Espresso with Belgian dark chocolate and steamed milk.</div>
+        <div class="menu-price">280 lekë</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-icon">🌿</span>
+        <div class="menu-name">Matcha Elegance</div>
+        <div class="menu-desc">Ceremonial Japanese matcha with oat milk. Green, healthy, unique.</div>
+        <div class="menu-price">320 lekë</div>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-icon">✨</span>
+        <div class="menu-name">Signature Noir</div>
+        <div class="menu-desc">Our exclusive creation — espresso, caramel, vanilla and cinnamon foam.</div>
+        <div class="menu-price">350 lekë</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOURS -->
+  <div class="hours-section" id="oraret">
+    <div class="reveal">
+      <p class="section-label">   Our Hours /p>
+      <h2 class="section-title" style="font-family:'Playfair Display',serif; color:var(--cream); font-size:2.5rem;">When you can find us</h2>
+      <div class="hours-grid">
+        <div class="hours-item">
+          <div class="hours-day">Monday — Friday</div>
+          <div class="hours-time">07:00 — 22:00</div>
+        </div>
+        <div class="hours-item">
+          <div class="hours-day">Saturday</div>
+          <div class="hours-time">08:00 — 23:00</div>
+        </div>
+        <div class="hours-item">
+          <div class="hours-day">Sunday</div>
+          <div class="hours-time">09:00 — 21:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESERVATION -->
+  <div class="reservation" id="rezervo">
+    <div class="reveal">
+      <p class="section-label">Reserve a tabel</p>
+      <h2 class="section-title">Visit Us</h2>
+      <div class="section-divider" style="margin: 0 auto 3rem;"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" placeholder="Name juaj"/>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+355 6X XXX XXXX"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date"/>
+        </div>
+        <div class="form-group">
+          <label>Guests</label>
+          <select>
+            <option>1 people</option>
+            <option>2 people</option>
+            <option>3-4 people</option>
+            <option>5+ people</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea rows="3" placeholder="Any special requests..."></textarea>
+      </div>
+      <button class="btn-full"><span>booking now</span></button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">NOIR CAFÉ</div>
+    <div class="footer-copy">© 2024 Noir Café. Tirana, Albania.</div>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TikTok</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submit
+    document.querySelector('.btn-full').addEventListener('click', function() {
+      this.querySelector('span').textContent = '✓ Reservation sent!';
+      this.style.borderColor = '#4caf50';
+      this.style.color = '#4caf50';
+      setTimeout(() => {
+        this.querySelector('span').textContent = 'Reserve Tani';
+        this.style.borderColor = '';
+        this.style.color = '';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
